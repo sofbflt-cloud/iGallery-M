@@ -409,10 +409,14 @@ fun IGalleryApp(
                                 )
                             }
                             when {
-                                !state.permissionGranted -> PermissionPanel(foreground, glass,
-                                    label(language, "permission", "اسمح بالوصول إلى الصور"), label(language, "allow", "السماح بالوصول")) {
-                                    permissionLauncher.launch(permissionList)
-                                }
+                                !state.permissionGranted -> PermissionPanel(
+                                    fg = foreground,
+                                    glass = glass,
+                                    title = label(language, "permission", "اسمح بالوصول إلى الصور"),
+                                    button = label(language, "allow", "السماح بالوصول"),
+                                    onRequest = { permissionLauncher.launch(permissionList) },
+                                    modifier = Modifier.weight(1f)
+                                )
                                 state.isLoading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                                 visiblePhotos.isEmpty() -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                                     EmptyState(label(language, "empty", "لا توجد صور في هذا القسم"), foreground)
@@ -626,8 +630,15 @@ private fun SelectionToolbar(selectedCount: Int, foreground: Color, language: St
 }
 
 @Composable
-private fun PermissionPanel(fg: Color, glass: Color, title: String, button: String, onRequest: () -> Unit) {
-    Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+private fun PermissionPanel(
+    fg: Color,
+    glass: Color,
+    title: String,
+    button: String,
+    onRequest: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         GlassPanel(glass, Modifier.fillMaxWidth().padding(18.dp)) {
             Icon(Icons.Rounded.PhotoLibrary, null, tint = Accent, modifier = Modifier.size(52.dp))
             Text(title, color = fg, fontWeight = FontWeight.Medium)
@@ -825,7 +836,7 @@ private fun VaultScreen(
             else LazyColumn(contentPadding = PaddingValues(bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.vaultEntries, key = { it.fileName }) { entry ->
                     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(glass).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Encrypted, null, tint = Accent, modifier = Modifier.size(30.dp))
+                        Icon(Icons.Rounded.Lock, null, tint = Accent, modifier = Modifier.size(30.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(entry.displayName, color = foreground, maxLines = 1)
