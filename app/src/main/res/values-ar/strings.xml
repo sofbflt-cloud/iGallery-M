@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">iGallery | م</string>
+    <string name="cancel_action">إلغاء</string>
+    <string name="share_photo">مشاركة الصورة</string>
+    <string name="share_unavailable">لا يتوفر تطبيق للمشاركة.</string>
+    <string name="wallpaper_done">تم تحديث الخلفية.</string>
+    <string name="wallpaper_failed">تعذر تعيين الخلفية: %1$s</string>
+    <string name="vault_biometric_title">فتح الخزنة الخاصة</string>
+    <string name="vault_biometric_subtitle">أكد هويتك لفتح الصور المشفرة</string>
+</resources>

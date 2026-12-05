@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">iGallery | م</string>
+    <string name="cancel_action">Annuler</string>
+    <string name="share_photo">Partager la photo</string>
+    <string name="share_unavailable">Aucune application de partage n'est disponible.</string>
+    <string name="wallpaper_done">Fond d'écran mis à jour.</string>
+    <string name="wallpaper_failed">Impossible de définir le fond d'écran : %1$s</string>
+    <string name="vault_biometric_title">Déverrouiller le coffre privé</string>
+    <string name="vault_biometric_subtitle">Confirmez votre identité pour ouvrir les photos chiffrées</string>
+</resources>

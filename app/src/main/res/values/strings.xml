@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">iGallery | م</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="share_photo">Share photo</string>
+    <string name="share_unavailable">No sharing app is available.</string>
+    <string name="wallpaper_done">Wallpaper updated.</string>
+    <string name="wallpaper_failed">Could not set wallpaper: %1$s</string>
+    <string name="vault_biometric_title">Unlock private vault</string>
+    <string name="vault_biometric_subtitle">Confirm your identity to open encrypted photos</string>
+</resources>
