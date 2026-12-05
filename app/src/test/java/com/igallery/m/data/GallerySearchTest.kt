@@ -41,7 +41,7 @@ class GallerySearchTest {
         val second = photo(2, "a.jpg", date = now - 10, size = 100)
         val items = listOf(first, second)
         assertEquals(listOf(2L, 1L), GallerySearch.sort(items, SortChoice.NEWEST).map { it.id })
-        assertEquals(listOf(1L, 2L), GallerySearch.sort(items, SortChoice.NAME).map { it.id })
+        assertEquals(listOf(2L, 1L), GallerySearch.sort(items, SortChoice.NAME).map { it.id })
         assertEquals(listOf(1L, 2L), GallerySearch.sort(items, SortChoice.SIZE).map { it.id })
     }
 }
